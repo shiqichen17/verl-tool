@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "emails": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/volume/qshi/toolathlon_gym/local_servers/emails-mcp",
+        "run",
+        "emails-mcp",
+        "--attachment_download_path",
+        "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent/emails_download",
+        "--attachment_upload_path",
+        "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent",
+        "--email_export_path",
+        "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent/emails_export",
+        "--config_file",
+        "/volume/qshi/toolathlon_gym/tasks/finalpool/wc-customer-retention-email/email_config.json"
+      ]
+    },
+    "excel": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/volume/qshi/toolathlon_gym/local_servers/excel-mcp-server",
+        "run",
+        "excel-mcp-server",
+        "stdio"
+      ],
+      "cwd": "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent"
+    },
+    "filesystem": {
+      "command": "node",
+      "args": [
+        "/volume/qshi/toolathlon_gym/local_servers/filesystem/dist/index.js",
+        "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent"
+      ],
+      "cwd": "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent"
+    },
+    "woocommerce": {
+      "command": "node",
+      "args": [
+        "/volume/qshi/toolathlon_gym/local_servers/woocommerce-mcp/dist/index.js"
+      ],
+      "env": {
+        "WORDPRESS_SITE_URL": "http://localhost:8081",
+        "WOOCOMMERCE_CONSUMER_KEY": "placeholder",
+        "WOOCOMMERCE_CONSUMER_SECRET": "placeholder"
+      },
+      "cwd": "/volume/qshi/verl/examples/toolathlon_gym/generated/wc_customer_retention/runs/verl_tool_agent"
+    }
+  }
+}

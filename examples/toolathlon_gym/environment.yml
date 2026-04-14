@@ -1,0 +1,15 @@
+name: verl-toolathlon
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools
+  - wheel
+  - git
+  - nodejs
+  - pip:
+      - -r /volume/qshi/verl/requirements.txt
+      - flash-attn
+      - -e /volume/qshi/verl
+      - -e /volume/qshi/toolathlon_gym

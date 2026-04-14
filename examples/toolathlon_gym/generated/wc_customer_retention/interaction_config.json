@@ -1,0 +1,9 @@
+{
+  "interaction": [
+    {
+      "name": "toolathlon_gym",
+      "class_name": "verl.experimental.toolathlon_gym.interaction.ToolathlonGymInteraction",
+      "config": {}
+    }
+  ]
+}
